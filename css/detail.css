@@ -1,0 +1,36 @@
+/* KrediTrack : fiche d'un client et ses dettes. */
+
+.profile { display: flex; flex-direction: column; gap: 14px; padding: 18px; }
+.phead { display: flex; gap: 16px; align-items: center; }
+.pinfo { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pinfo h2 { font-size: 1.3rem; font-weight: 800; overflow-wrap: anywhere; }
+.pinfo .line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--ink-2); font-size: 0.92rem; }
+.pinfo .line svg { width: 16px; height: 16px; flex: none; }
+.pinfo .line .tel { user-select: all; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+.resttot { display: flex; flex-direction: column; gap: 2px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.resttot .big { font-family: var(--font-display); font-weight: 800; font-size: 2rem; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pay { padding: 18px; }
+
+.debt { padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.dhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dhead h3 { font-size: 1.05rem; }
+.dates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dtile { background: var(--neutral-soft); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dtile strong { font-family: var(--font-display); font-weight: 800; font-size: 1rem; overflow-wrap: anywhere; }
+.dtile .rel { font-size: 0.8rem; color: var(--ink-2); }
+.dtile.late strong, .dtile.late .rel { color: var(--bad); }
+.quote { margin: 0; padding: 14px 16px; border-radius: 18px; background: var(--neutral-soft); border-inline-start: 4px solid var(--st, var(--ok)); display: flex; flex-direction: column; gap: 12px; }
+.quote p { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; line-height: 1.4; }
+.quote .pbar { height: 9px; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.paidrest { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.paidrest div { display: flex; flex-direction: column; min-width: 0; }
+.paidrest strong { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.paidrest .rt { text-align: end; }
+.hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.hist li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto auto; gap: 8px; align-items: center; }
+.hist .rbtn { width: 38px; height: 38px; }
+.hist .rbtn svg { width: 18px; height: 18px; }
+.hist li .pay-edit { grid-column: 1 / -1; }
+.hist .glyph { width: 34px; height: 34px; font-size: 1rem; }
+.hist .when { font-size: 0.92rem; }
+.hist .amt { font-family: var(--font-display); font-weight: 800; white-space: nowrap; }

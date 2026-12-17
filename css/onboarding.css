@@ -1,0 +1,73 @@
+/* KrediTrack : écrans de bienvenue et inscription. Ambiance « jour clair » (fond crème, un vert, un orange).
+   Ces couleurs sont propres à cet écran : elles ne changent pas avec le thème de l'application. */
+.onb {
+  --o-bg: #FBF6EA; --o-ink: #0F3D36; --o-sub: #46605A; --o-card: #FFFFFF; --o-btn: #0F6B57; --o-line: #E2D7BC;
+  --c1: #0F6B57; --c2: #F28C28; --c3: #FFC857; --c4: #0F3D36; --blob: #F3E7C9; --dot: #D9CDB0; --dotOn: #F28C28;
+  position: fixed; inset: 0; z-index: 90; overflow-y: auto; display: flex; background: var(--o-bg); color: var(--o-ink);
+  padding: max(10px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
+}
+.onb-box { width: 100%; max-width: 420px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; align-items: stretch; text-align: center; }
+.onb-fill { flex: 1; min-height: 12px; }
+
+.onb-top { height: 56px; display: flex; justify-content: flex-end; align-items: flex-end; }
+.onb-skip { background: none; border: 0; cursor: pointer; min-height: 44px; padding: 0 6px; font: inherit; font-size: 1rem; font-weight: 700; color: var(--o-sub); text-decoration: underline; text-underline-offset: 3px; }
+
+.onb-brand { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 28px; }
+.onb-brand img { width: 44px; height: 44px; border-radius: 13px; display: block; }
+.onb-brand span { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: var(--o-ink); }
+.onb-brand b { color: var(--c2); font-weight: 800; }
+
+.onb-art { display: flex; justify-content: center; align-items: center; margin: 14px 0 6px; }
+.onb-svg { width: min(86vw, 340px); height: auto; max-height: 34vh; overflow: visible; animation: obIn 0.5s ease both; }
+@keyframes obIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes obFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.onb .fl { animation: obFloat 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .onb .fl, .onb-svg { animation: none; } }
+
+.onb-copy { padding: 6px 4px 0; }
+.onb h1 { margin: 0; font-size: 1.85rem; line-height: 1.15; font-weight: 800; color: var(--o-ink); text-wrap: balance; }
+.onb p { margin: 12px 0 0; font-size: 1.06rem; line-height: 1.5; color: var(--o-sub); }
+.onb .plain .onb-copy { padding-top: 18px; }
+.onb .plain h1 { font-size: 1.7rem; }
+.onb-num { font-weight: 800; color: var(--o-ink); white-space: nowrap; direction: ltr; }
+
+/* langues */
+.onb-langs { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+.onb-lang { all: unset; box-sizing: border-box; min-height: 64px; border-radius: 18px; background: var(--o-card); border: 2px solid transparent; display: flex; align-items: center; gap: 14px; padding: 0 16px; cursor: pointer; box-shadow: 0 1px 0 var(--o-line); }
+.onb-lang.on { border-color: var(--dotOn); }
+.onb-lang:focus-visible { outline: 3px solid var(--c1); outline-offset: 2px; }
+.onb-lang .lb { width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center; font-weight: 800; font-size: 1rem; color: #1B1B1B; flex: none; }
+.onb-lang:first-child .lb { color: #fff; }
+.onb-lang .ln { flex: 1; font-size: 1.2rem; font-weight: 800; text-align: start; }
+.onb-lang .lc { width: 26px; height: 26px; border-radius: 13px; box-sizing: border-box; border: 2px solid var(--dot); display: grid; place-items: center; flex: none; }
+.onb-lang.on .lc { background: var(--dotOn); border-color: var(--dotOn); }
+
+/* points de progression */
+.onb-dots { display: flex; gap: 8px; justify-content: center; margin: 18px 0 18px; }
+.onb-dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--dot); transition: width 0.25s, background 0.25s; }
+.onb-dots i.on { width: 28px; background: var(--dotOn); }
+
+/* boutons */
+.onb-actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.onb-actions.stack { gap: 12px; }
+.onb-btn { all: unset; box-sizing: border-box; width: 100%; min-height: 60px; border-radius: 30px; background: var(--o-btn); color: #fff; font-size: 1.12rem; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; text-align: center; padding: 8px 18px; }
+.onb-btn svg { width: 22px; height: 22px; flex: none; }
+.onb-btn:active { transform: scale(0.985); }
+.onb-btn:focus-visible, .onb-skip:focus-visible, .onb-link:focus-visible { outline: 3px solid var(--c2); outline-offset: 2px; }
+.onb-btn[disabled] { opacity: 0.6; cursor: default; }
+.onb-btn.ghost { background: transparent; color: var(--o-btn); border: 2px solid var(--o-btn); }
+.onb-btn.ghost svg { stroke: currentColor; fill: none; stroke-width: 2; }
+.onb-link { background: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; color: var(--o-ink); text-decoration: underline; text-decoration-color: var(--c2); text-underline-offset: 3px; min-height: 44px; padding: 8px 0; text-align: center; }
+
+/* formulaires */
+.onb-form { display: flex; flex-direction: column; gap: 8px; text-align: start; margin-top: 14px; }
+.onb-form label { font-weight: 700; font-size: 0.92rem; color: var(--o-ink); margin-top: 6px; }
+.onb-form input, .onb-form select { width: 100%; min-height: 52px; background: var(--o-card); color: var(--o-ink); border: 2px solid var(--o-line); border-radius: 14px; box-shadow: none; }
+.onb-form input:focus, .onb-form select:focus { border-color: var(--c1); box-shadow: 0 0 0 3px rgba(15, 107, 87, 0.18); }
+.onb-form input::placeholder { color: var(--o-sub); opacity: 0.7; }
+.onb-check { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-top: 8px; }
+.onb-form .onb-check input { width: 22px; height: 22px; min-height: 0; flex: none; accent-color: var(--c1); }
+.onb .reqmark { color: var(--c2); }
+.onb .onb-err { margin: 10px 0 8px; min-height: 1.3em; font-weight: 700; color: #B3322B; font-size: 0.95rem; text-align: center; }
+.onb .plain .onb-actions { margin-top: 4px; }
+.onb-box > * { flex-shrink: 0; }

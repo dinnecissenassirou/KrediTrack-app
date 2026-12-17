@@ -1,0 +1,9 @@
+/* KrediTrack : réglages pour l'arabe (écriture de droite à gauche). */
+html[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+html[dir="rtl"] select { background-position: left 16px center; }
+html[dir="rtl"] .mcols { direction: ltr; }
+/* Les numéros et les montants restent écrits de gauche à droite */
+.tel, .num, input[type="tel"], input[inputmode="numeric"] { unicode-bidi: plaintext; }
+input[type="tel"] { direction: ltr; text-align: start; }
+html[dir="rtl"] input[type="tel"], html[dir="rtl"] input[inputmode="numeric"] { text-align: right; }
+html[dir="rtl"] .big, html[dir="rtl"] .mval, html[dir="rtl"] .amount { direction: ltr; unicode-bidi: isolate; }

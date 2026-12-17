@@ -1,0 +1,15 @@
+/* KrediTrack : profil et réglages. */
+
+.setrow { padding: 0; overflow: hidden; border-radius: 22px; }
+.setrow > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; min-height: 62px; font-weight: 700; }
+.setrow > summary::-webkit-details-marker { display: none; }
+.setico { width: 40px; height: 40px; border-radius: 14px; background: var(--neutral-soft); display: flex; align-items: center; justify-content: center; flex: none; }
+.setico svg { width: 20px; height: 20px; }
+.setrow .chev { margin-inline-start: auto; width: 20px; height: 20px; color: var(--ink-2); flex: none; }
+.setrow .chev svg { width: 20px; height: 20px; }
+.setrow[open] .chev { transform: rotate(90deg); }
+.setbody { padding: 4px 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+.setgroup { display: flex; flex-direction: column; gap: 10px; }
+.hidden-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.aboutlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.aboutlist li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }

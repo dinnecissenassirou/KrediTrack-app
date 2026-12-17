@@ -1,0 +1,14 @@
+/* KrediTrack : liste des clients (recherche et cartes). */
+
+.search { position: relative; display: block; }
+.search svg { position: absolute; inset-inline-start: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--ink-2); pointer-events: none; }
+.search input { padding-inline-start: 50px; border-radius: 99px; min-height: 54px; background: var(--glass-2); border-color: var(--glass-edge); }
+
+.clist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ccard { width: 100%; text-align: start; font: inherit; color: inherit; cursor: pointer; padding: 14px 16px; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; }
+.ccard .avatar { grid-row: span 2; }
+.ccard .name { font-family: var(--font-display); font-weight: 700; overflow-wrap: anywhere; line-height: 1.25; }
+.ccard .sub { color: var(--ink-2); font-size: 0.82rem; overflow-wrap: anywhere; }
+.ccard .amount { text-align: end; font-family: var(--font-display); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ccard .chipcell { text-align: end; }
+.ccard .foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 10px; }

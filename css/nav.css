@@ -1,0 +1,17 @@
+/* KrediTrack : barre de navigation du bas. */
+
+.tabs { position: fixed; z-index: 5; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding: 0 max(12px, env(safe-area-inset-left, 0px)) 0 max(12px, env(safe-area-inset-right, 0px)); pointer-events: none; }
+.tabs-inner { pointer-events: auto; max-width: 420px; margin: 0 auto; background: var(--nav-bg); border-radius: 99px; padding: 8px; display: flex; align-items: center; justify-content: space-between; gap: 4px; box-shadow: 0 20px 36px -12px rgba(5, 28, 25, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06) inset; }
+.tab { flex: 0 0 auto; height: 46px; min-width: 44px; border: 0; border-radius: 99px; background: var(--nav-item); color: var(--nav-item-fg); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0; font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+.tab svg { width: 22px; height: 22px; display: block; }
+.tab .tl { display: none; }
+.tab[aria-current="page"] { padding: 0 16px 0 14px; }
+.tab[aria-current="page"] .tl { display: inline; }
+.tab.center { background: var(--fab); color: var(--fab-fg); height: 52px; min-width: 52px; }
+.tab.center svg { width: 24px; height: 24px; }
+.tab.center[aria-current="page"] { padding: 0 18px 0 16px; }
+
+@media (max-width: 359px) {
+  .tab .tl { display: none !important; }
+  .tab[aria-current="page"] { padding: 0; min-width: 52px; }
+}

@@ -1,0 +1,92 @@
+/* KrediTrack : couleurs, polices et thèmes.
+   Pour changer l'apparence de toute l'application, modifie seulement ce fichier. */
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/DMSans.woff') format('woff');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #D9E5DF;
+  --bg-blob-1: rgba(255, 255, 255, 0.8);
+  --bg-blob-2: rgba(120, 160, 146, 0.5);
+  --bg-blob-3: rgba(240, 138, 36, 0.16);
+  --ink: #0F2F2B;
+  --ink-2: #4A6962;
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-2: rgba(255, 255, 255, 0.82);
+  --glass-edge: rgba(255, 255, 255, 0.92);
+  --line: rgba(15, 47, 43, 0.14);
+  --field: rgba(255, 255, 255, 0.86);
+  --deep: #0E3B36;
+  --deep-fg: #FFFFFF;
+  --hero-a: #0E3B36;
+  --hero-b: #226F62;
+  --orange: #F08A24;
+  --ok: #17724B;     --ok-soft: rgba(30, 138, 92, 0.16);
+  --part: #A15405;   --part-soft: rgba(240, 138, 36, 0.2);
+  --bad: #B3322B;    --bad-soft: rgba(194, 54, 47, 0.14);
+  --neutral-soft: rgba(15, 47, 43, 0.09);
+  --nav-bg: #0E3B36; --nav-item: #FFFFFF; --nav-item-fg: #0E3B36; --fab: #F08A24; --fab-fg: #0E2B27;
+  --track: rgba(255, 255, 255, 0.7); --bar: rgba(14, 59, 54, 0.3); --bar-on: #0E3B36;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 28px -14px rgba(14, 59, 54, 0.4);
+  --av0-bg: #CFE6DD; --av0-fg: #0E3B36;
+  --av1-bg: #FBE3C8; --av1-fg: #7C4306;
+  --av2-bg: #DCE3F3; --av2-fg: #2B3F7A;
+  --av3-bg: #EFD9E6; --av3-fg: #7A2F5C;
+  --av4-bg: #E3EBC9; --av4-fg: #435510;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, sans-serif;
+  --font-display: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, sans-serif;
+  color-scheme: light;
+}
+
+/* Thème sombre automatique (selon le téléphone) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1A18; --bg-blob-1: rgba(60, 130, 115, 0.35); --bg-blob-2: rgba(20, 90, 78, 0.5); --bg-blob-3: rgba(240, 138, 36, 0.1);
+    --ink: #E9F4F0; --ink-2: #9BB7AF;
+    --glass: rgba(255, 255, 255, 0.07); --glass-2: rgba(255, 255, 255, 0.12); --glass-edge: rgba(255, 255, 255, 0.16);
+    --line: rgba(255, 255, 255, 0.14); --field: rgba(255, 255, 255, 0.08);
+    --deep: #CDEEE0; --deep-fg: #0A2A25; --hero-a: #134A43; --hero-b: #1F6B5E;
+    --orange: #FFA94D;
+    --ok: #7FE3B6; --ok-soft: rgba(111, 224, 176, 0.16);
+    --part: #FFBA6B; --part-soft: rgba(255, 169, 77, 0.18);
+    --bad: #FF9A92; --bad-soft: rgba(255, 143, 134, 0.16);
+    --neutral-soft: rgba(255, 255, 255, 0.09);
+    --nav-bg: #0F3A34; --nav-item: #DDF3EA; --nav-item-fg: #0B2E29; --fab: #FFA94D; --fab-fg: #0B2E29;
+    --track: rgba(255, 255, 255, 0.08); --bar: rgba(205, 238, 224, 0.28); --bar-on: #CDEEE0;
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 14px 30px -16px rgba(0, 0, 0, 0.7);
+    --av0-bg: #1E4A41; --av0-fg: #BFEBDB;
+    --av1-bg: #4A3510; --av1-fg: #FFD995;
+    --av2-bg: #26356B; --av2-fg: #CBD7FF;
+    --av3-bg: #4A2447; --av3-fg: #F3C6EC;
+    --av4-bg: #36421A; --av4-fg: #DCEBA8;
+    color-scheme: dark;
+  }
+}
+
+/* Thème sombre choisi à la main dans le profil */
+:root[data-theme="dark"] {
+  --bg: #0A1A18; --bg-blob-1: rgba(60, 130, 115, 0.35); --bg-blob-2: rgba(20, 90, 78, 0.5); --bg-blob-3: rgba(240, 138, 36, 0.1);
+  --ink: #E9F4F0; --ink-2: #9BB7AF;
+  --glass: rgba(255, 255, 255, 0.07); --glass-2: rgba(255, 255, 255, 0.12); --glass-edge: rgba(255, 255, 255, 0.16);
+  --line: rgba(255, 255, 255, 0.14); --field: rgba(255, 255, 255, 0.08);
+  --deep: #CDEEE0; --deep-fg: #0A2A25; --hero-a: #134A43; --hero-b: #1F6B5E;
+  --orange: #FFA94D;
+  --ok: #7FE3B6; --ok-soft: rgba(111, 224, 176, 0.16);
+  --part: #FFBA6B; --part-soft: rgba(255, 169, 77, 0.18);
+  --bad: #FF9A92; --bad-soft: rgba(255, 143, 134, 0.16);
+  --neutral-soft: rgba(255, 255, 255, 0.09);
+  --nav-bg: #0F3A34; --nav-item: #DDF3EA; --nav-item-fg: #0B2E29; --fab: #FFA94D; --fab-fg: #0B2E29;
+  --track: rgba(255, 255, 255, 0.08); --bar: rgba(205, 238, 224, 0.28); --bar-on: #CDEEE0;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 14px 30px -16px rgba(0, 0, 0, 0.7);
+  --av0-bg: #1E4A41; --av0-fg: #BFEBDB;
+  --av1-bg: #4A3510; --av1-fg: #FFD995;
+  --av2-bg: #26356B; --av2-fg: #CBD7FF;
+  --av3-bg: #4A2447; --av3-fg: #F3C6EC;
+  --av4-bg: #36421A; --av4-fg: #DCEBA8;
+  color-scheme: dark;
+}
