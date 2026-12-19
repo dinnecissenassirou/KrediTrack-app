@@ -1,11 +1,12 @@
 // Fichier généré par tools/maj-cache.py : ne pas modifier à la main.
-self.KT_VERSION = '5c24c02421';
+self.KT_VERSION = '2914262475';
 self.KT_FILES = [
   './',
   './css/base.css',
   './css/clients.css',
   './css/detail.css',
   './css/home.css',
+  './css/install.css',
   './css/lock.css',
   './css/nav.css',
   './css/onboarding.css',
@@ -57,6 +58,7 @@ self.KT_FILES = [
   './js/modules/wizard.js',
   './js/ui/account.js',
   './js/ui/components.js',
+  './js/ui/install-banner.js',
   './js/ui/lock.js',
   './js/ui/nav.js',
   './js/ui/onboarding.js',

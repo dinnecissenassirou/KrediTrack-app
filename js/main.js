@@ -12,6 +12,7 @@ import { unlockScreen } from './ui/lock.js';
 import { maybeOnboard } from './ui/onboarding.js';
 import { reschedule } from './core/notify.js';
 import { startSync } from './core/sync.js';
+import { initInstallBanner } from './ui/install-banner.js';
 
 await recover(); // si le téléphone a vidé la mémoire, on retrouve le cahier dans la copie de secours
 load();
@@ -64,5 +65,6 @@ document.addEventListener('visibilitychange', () => {
 });
 
 registerSW();
+initInstallBanner(); // bandeau « Installer l'application » (navigateur seulement)
 // Demande au téléphone de ne pas effacer les données de l'application.
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
