@@ -1,7 +1,7 @@
-// KrediTrack : bandeau « Installer l'application ».
-// Il s'affiche à chaque ouverture dans un navigateur (pas dans l'application installée).
-// Android : bouton « Installer » (vraie installation). iPhone : les 3 gestes à faire (Apple n'offre pas d'autre voie).
-// La croix le cache jusqu'à la prochaine ouverture.
+// KrediTrack : fenêtre « Télécharger KrediTrack » (installation de l'application).
+// Elle s'affiche au milieu de l'écran à chaque ouverture dans un navigateur (jamais dans l'application installée).
+// Android : un bouton lance la vraie installation. iPhone : les 3 gestes à faire (Apple n'offre pas d'autre voie).
+// « Plus tard » la ferme jusqu'à la prochaine ouverture.
 
 import { h } from '../core/dom.js';
 import { icon } from '../core/icons.js';
@@ -25,12 +25,22 @@ export function initInstallBanner() {
   let box = null;
   let open = false;
   let installed = false;
+  let lastFocus = null;
 
-  function visible() {
+  function wanted() {
     if (installed) return false;
-    // Sur ordinateur, on ne montre le bandeau que si le navigateur propose vraiment l'installation.
+    // Sur ordinateur, on ne montre la fenêtre que si le navigateur propose vraiment l'installation.
     return isIos() || isAndroid() || canInstall();
   }
+
+  function close() {
+    rememberClosed();
+    document.removeEventListener('keydown', onKey);
+    if (box) { box.remove(); box = null; }
+    document.documentElement.classList.remove('has-ib');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { /* tant pis */ } }
+  }
+  function onKey(e) { if (e.key === 'Escape') close(); }
 
   function stepsList() {
     const items = isIos()
@@ -38,49 +48,46 @@ export function initInstallBanner() {
       : [t('Touche les trois points ⋮ en haut du navigateur.'), t('Touche « Installer l’application » (ou « Ajouter à l’écran d’accueil »).'), t('Confirme, puis ouvre KrediTrack depuis son icône.')];
     const ol = h('ol', { class: 'ib-steps' }, items.map((s, i) => h('li', null, h('span', { class: 'ib-n' }, String(i + 1)), h('span', null, s))));
     const kids = [ol];
-    if (isIos()) {
-      kids.push(h('p', { class: 'ib-note' }, icon('share'), h('span', null, t('Si tu ne vois pas l’option, ouvre cette page avec Safari.'))));
-    }
+    if (isIos()) kids.push(h('p', { class: 'ib-note' }, icon('share'), h('span', null, t('Si tu ne vois pas l’option, ouvre cette page avec Safari.'))));
     return h('div', { class: 'ib-help' }, kids);
   }
 
   function render() {
     if (!box) return;
+    if (!wanted()) { close(); return; }
     box.textContent = '';
-    if (!visible()) { box.hidden = true; document.documentElement.classList.remove('has-ib'); document.documentElement.style.removeProperty('--ib-h'); return; }
-    box.hidden = false;
     document.documentElement.classList.add('has-ib');
 
     const direct = canInstall();
     const action = direct
-      ? h('button', { type: 'button', class: 'ib-btn', onclick: async () => { const ok = await promptInstall(); if (ok) { installed = true; } render(); } }, t('Installer'))
+      ? h('button', { type: 'button', class: 'ib-btn', onclick: async () => { const ok = await promptInstall(); if (ok) installed = true; render(); } }, t('Télécharger l’application'))
       : h('button', { type: 'button', class: 'ib-btn', 'aria-expanded': open ? 'true' : 'false', onclick: () => { open = !open; render(); } }, t('Comment faire ?'));
 
-    const row = h('div', { class: 'ib-row' },
-      h('img', { class: 'ib-logo', src: 'icons/icon-192.png', alt: '', width: '36', height: '36' }),
-      h('div', { class: 'ib-txt' },
-        h('strong', null, t('Installer KrediTrack')),
-        h('span', null, t('Marche aussi sans internet.'))),
+    const card = h('div', { class: 'ib-card', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ib-titre' },
+      h('button', { type: 'button', class: 'ib-x', 'aria-label': t('Fermer'), onclick: close }, icon('x')),
+      h('img', { class: 'ib-logo', src: 'icons/icon-192.png', alt: '', width: '84', height: '84' }),
+      h('h2', { id: 'ib-titre', class: 'ib-titre' }, t('Télécharger KrediTrack')),
+      h('p', { class: 'ib-sous' }, t('Installe l’application sur ton téléphone. Gratuit, et elle marche sans internet.')),
       action,
-      h('button', { type: 'button', class: 'ib-x', 'aria-label': t('Fermer'), onclick: () => { rememberClosed(); box.remove(); box = null; document.documentElement.classList.remove('has-ib'); document.documentElement.style.removeProperty('--ib-h'); } }, icon('x')));
-    box.append(row);
-    if (!direct && open) box.append(stepsList());
-    measure();
+      (!direct && open) ? stepsList() : null,
+      h('button', { type: 'button', class: 'ib-later', onclick: close }, t('Plus tard')));
+    box.append(card);
   }
 
-  function measure() {
-    if (!box || box.hidden) return;
-    document.documentElement.style.setProperty('--ib-h', box.offsetHeight + 'px');
-  }
+  box = h('div', { class: 'ib', onclick: (e) => { if (e.target === box) close(); } });
+  lastFocus = document.activeElement;
+  // Un court instant d'attente : la page se dessine d'abord, puis la fenêtre apparaît.
+  setTimeout(() => {
+    if (!box) return;
+    document.body.append(box);
+    document.addEventListener('keydown', onKey);
+    render();
+    const b = box && box.querySelector('.ib-btn');
+    if (b) b.focus({ preventScroll: true });
+  }, 500);
 
-  box = h('div', { class: 'ib', role: 'region', 'aria-label': t('Installer KrediTrack') });
-  document.body.prepend(box);
-  render();
-
-  if (window.ResizeObserver) new ResizeObserver(measure).observe(box);
-  window.addEventListener('resize', measure);
   window.addEventListener('kredi-lang', render);
   window.addEventListener('appinstalled', () => { installed = true; render(); });
-  // Le navigateur annonce parfois l'installation possible après le chargement : on remet à jour le bouton.
+  // Le navigateur annonce parfois l'installation possible après le chargement : on met le bouton à jour.
   window.addEventListener('beforeinstallprompt', () => setTimeout(render, 0));
 }

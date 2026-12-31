@@ -509,4 +509,8 @@ export default {
   "Touche les trois points ⋮ en haut du navigateur.": "المس النقاط الثلاث ⋮ أعلى المتصفح.",
   "Touche « Installer l’application » (ou « Ajouter à l’écran d’accueil »).": "المس «تثبيت التطبيق» (أو «إضافة إلى الشاشة الرئيسية»).",
   "Confirme, puis ouvre KrediTrack depuis son icône.": "أكّد، ثم افتح KrediTrack من أيقونته.",
+  "Télécharger l’application": "حمّل التطبيق",
+  "Télécharger KrediTrack": "حمّل KrediTrack",
+  "Installe l’application sur ton téléphone. Gratuit, et elle marche sans internet.": "ثبّت التطبيق على هاتفك. هو مجاني ويعمل بدون إنترنت.",
+  "Plus tard": "لاحقًا",
 };

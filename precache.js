@@ -1,5 +1,5 @@
 // Fichier généré par tools/maj-cache.py : ne pas modifier à la main.
-self.KT_VERSION = '2914262475';
+self.KT_VERSION = '201831f2fc';
 self.KT_FILES = [
   './',
   './css/base.css',
