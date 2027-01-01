@@ -72,3 +72,6 @@
 .onb .onb-err { margin: 10px 0 8px; min-height: 1.3em; font-weight: 700; color: #B3322B; font-size: 0.95rem; text-align: center; }
 .onb .plain .onb-actions { margin-top: 4px; }
 .onb-box > * { flex-shrink: 0; }
+
+.onb .onb-okmsg { margin: 12px 0 0; font-size: 1rem; font-weight: 700; color: var(--o-btn); text-align: center; }
+.onb .onb-okmsg:empty { display: none; }

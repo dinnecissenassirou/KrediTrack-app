@@ -515,4 +515,8 @@ export default {
   "Plus tard": "Later",
   "Ton cahier de dette dans ta poche": "Your debt notebook in your pocket",
   "Nous ne retrouvons pas ta demande. Envoie-la à nouveau.": "We cannot find your request. Please send it again.",
+  "Me prévenir quand c’est confirmé": "Notify me when it is confirmed",
+  "Notifications activées. Tu seras prévenu dès que c’est confirmé.": "Notifications are on. You will be told as soon as it is confirmed.",
+  "Les notifications sont bloquées. Autorise-les dans les réglages de ton navigateur.": "Notifications are blocked. Allow them in your browser settings.",
+  "Impossible d’activer les notifications pour le moment.": "Could not turn on notifications right now.",
 };

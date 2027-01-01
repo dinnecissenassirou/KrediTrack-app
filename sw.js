@@ -47,3 +47,28 @@ self.addEventListener('fetch', (event) => {
     }
   })());
 });
+
+/* ----- notifications reçues du serveur (même quand l'application est fermée) ----- */
+self.addEventListener('push', (event) => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (e) { d = { body: event.data ? event.data.text() : '' }; }
+  event.waitUntil(self.registration.showNotification(d.title || 'KrediTrack', {
+    body: d.body || '', icon: 'icons/icon-192.png', data: { url: d.url || './' }
+  }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = new URL((event.notification.data && event.notification.data.url) || './', self.registration.scope).href;
+  event.waitUntil((async () => {
+    const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of list) {
+      if (c.url.startsWith(self.registration.scope) && 'focus' in c) {
+        await c.focus();
+        if ('navigate' in c && target !== c.url) { try { await c.navigate(target); } catch (e) { /* tant pis */ } }
+        return;
+      }
+    }
+    await self.clients.openWindow(target);
+  })());
+});

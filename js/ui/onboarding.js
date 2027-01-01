@@ -11,6 +11,7 @@ import { today, digitsOf } from '../core/utils.js';
 import { notificationsAvailable, requestNotifications, whatsapp } from '../core/native.js';
 import { enabled as syncEnabled, setReferral, requestRecovery, checkRecovery, syncState, phoneTaken } from '../core/sync.js';
 import { toast, copyText } from './components.js';
+import { pushSupported, pushPermission, enablePush } from '../core/push.js';
 
 const FLAG = 'kredtrack-bienvenue-v1';
 
@@ -367,6 +368,14 @@ export function maybeOnboard() {
     let poll;
     function drawWait(msg) {
       const err = h('p', { class: 'onb-err', role: 'alert' }, msg || '');
+      const pushNote = h('p', { class: 'onb-okmsg', role: 'status' });
+      const pushBtn = pushSupported() && pushPermission() !== 'denied' ? h('button', { type: 'button', class: 'onb-btn ghost', onclick: async () => {
+        pushBtn.disabled = true;
+        const r = await enablePush();
+        if (r === 'ok') { pushBtn.hidden = true; pushNote.textContent = t('Notifications activées. Tu seras prévenu dès que c’est confirmé.'); }
+        else { pushBtn.disabled = false; err.textContent = r === 'denied' ? t('Les notifications sont bloquées. Autorise-les dans les réglages de ton navigateur.') : t('Impossible d’activer les notifications pour le moment.'); }
+      } }, icon('bell'), t('Me prévenir quand c’est confirmé')) : null;
+      if (pushBtn && pushPermission() === 'granted') enablePush().then((r) => { if (r === 'ok') { pushBtn.hidden = true; pushNote.textContent = t('Notifications activées. Tu seras prévenu dès que c’est confirmé.'); } });
       async function verify() {
         err.textContent = '';
         try {
@@ -380,11 +389,14 @@ export function maybeOnboard() {
       box.replaceChildren(
         brand(),
         copy(t('Demande envoyée'), t('Nous allons t’appeler pour confirmer que c’est bien toi. Garde ton téléphone près de toi. Une fois confirmé, appuie sur « Vérifier » : ton cahier se remet sur ce téléphone.')),
-        err,
-        h('div', { class: 'onb-actions' }, mainBtn(t('Vérifier'), verify, false),
+        err, pushNote,
+        h('div', { class: 'onb-actions' }, mainBtn(t('Vérifier'), verify, false), pushBtn,
           h('button', { type: 'button', class: 'onb-link', onclick: () => { clearInterval(poll); setRecWaiting(false); step = 'form'; draw(); } }, t('Retour'))));
       clearInterval(poll);
-      poll = setInterval(async () => { try { const r = await checkRecovery(); if (r === 'ok') verify(); } catch (x) { /* hors ligne */ } }, 20000);
+      const tick = async () => { try { if (step === 'wait' && (await checkRecovery()) === 'ok') verify(); } catch (x) { /* hors ligne */ } };
+      setTimeout(tick, 500);
+      poll = setInterval(tick, 20000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
     }
 
     function draw() {

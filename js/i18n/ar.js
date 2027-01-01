@@ -515,4 +515,8 @@ export default {
   "Plus tard": "لاحقًا",
   "Ton cahier de dette dans ta poche": "دفتر ديونك في جيبك",
   "Nous ne retrouvons pas ta demande. Envoie-la à nouveau.": "لا نجد طلبك. أرسله من جديد.",
+  "Me prévenir quand c’est confirmé": "نبّهني عند التأكيد",
+  "Notifications activées. Tu seras prévenu dès que c’est confirmé.": "تم تفعيل الإشعارات. سنُعلمك فور التأكيد.",
+  "Les notifications sont bloquées. Autorise-les dans les réglages de ton navigateur.": "الإشعارات محظورة. اسمح بها من إعدادات المتصفح.",
+  "Impossible d’activer les notifications pour le moment.": "تعذّر تفعيل الإشعارات حاليًا.",
 };

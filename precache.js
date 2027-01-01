@@ -1,5 +1,5 @@
 // Fichier généré par tools/maj-cache.py : ne pas modifier à la main.
-self.KT_VERSION = '70db88e76e';
+self.KT_VERSION = 'a23d3b7940';
 self.KT_FILES = [
   './',
   './css/base.css',
@@ -37,6 +37,7 @@ self.KT_FILES = [
   './js/core/native.js',
   './js/core/notify.js',
   './js/core/plan.js',
+  './js/core/push.js',
   './js/core/pwa.js',
   './js/core/router.js',
   './js/core/store.js',
