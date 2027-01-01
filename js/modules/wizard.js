@@ -71,8 +71,8 @@ function stepClient() {
 
   if (!w.forceNew && data.clients.length) {
     content.push(h('div', { class: 'seg two glass', role: 'group', 'aria-label': t('Type de client') },
-      h('button', { type: 'button', 'aria-pressed': w.mode === 'existing' ? 'true' : 'false', onclick: () => { w.mode = 'existing'; refresh(); } }, t('Client existant')),
-      h('button', { type: 'button', 'aria-pressed': w.mode === 'new' ? 'true' : 'false', onclick: () => { w.mode = 'new'; refresh(); } }, t('Nouveau client'))));
+      h('button', { type: 'button', 'aria-pressed': w.mode === 'new' ? 'true' : 'false', onclick: () => { w.mode = 'new'; refresh(); } }, t('Nouveau client')),
+      h('button', { type: 'button', 'aria-pressed': w.mode === 'existing' ? 'true' : 'false', onclick: () => { w.mode = 'existing'; refresh(); } }, t('Client existant'))));
   }
 
   if (w.mode === 'existing') {
@@ -117,8 +117,8 @@ function stepClient() {
       h('p', {}, w.mode === 'existing' ? t('Choisis le client qui prend la marchandise.') : t('Nom, numéro de téléphone et quartier.'))),
     content, err,
     h('div', { class: 'formactions' },
-      h('button', { type: 'button', class: 'btn', onclick: next }, t('Suivant')),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => go(w.from) }, t('Annuler'))));
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => { wiz = null; go(w.from); } }, t('Annuler')),
+      h('button', { type: 'button', class: 'btn', onclick: next }, t('Suivant'))));
 }
 
 /* ----- tableau 2 : marchandises et prix ----- */

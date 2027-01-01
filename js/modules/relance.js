@@ -12,7 +12,8 @@ import { clientNumber, reminderText } from '../core/contact.js';
 import { subbar, sectionTitle, emptyBox } from '../ui/components.js';
 import { sendSheet } from '../ui/send.js';
 
-function row(c) {
+/** Une carte de client à relancer (utilisée ici et sur l'accueil). */
+export function row(c) {
   const due = nextDue(c);
   const diff = due ? dayDiff(due) : null;
   const late = diff !== null && diff < 0;

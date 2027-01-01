@@ -3,7 +3,7 @@
 // (L'icône doit exister dans js/core/icons.js.)
 
 export const APP_NAME = 'KrediTrack';
-export const APP_VERSION = '1.2.2';
+export const APP_VERSION = '1.3.0';
 
 // ----- À REMPLIR : les informations affichées dans la page « Aide » -----
 // Laisse vide ('') ce que tu ne veux pas afficher.

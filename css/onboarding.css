@@ -12,7 +12,8 @@
 .onb-top { height: 56px; display: flex; justify-content: flex-end; align-items: flex-end; }
 .onb-skip { background: none; border: 0; cursor: pointer; min-height: 44px; padding: 0 6px; font: inherit; font-size: 1rem; font-weight: 700; color: var(--o-sub); text-decoration: underline; text-underline-offset: 3px; }
 
-.onb-brand { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 28px; }
+.onb-brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; padding-top: 28px; }
+.onb .onb-tag { flex: 0 0 100%; margin: 0; text-align: center; font-size: 0.92rem; font-weight: 600; color: var(--o-ink); opacity: 0.7; }
 .onb-brand img { width: 44px; height: 44px; border-radius: 13px; display: block; }
 .onb-brand span { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: var(--o-ink); }
 .onb-brand b { color: var(--c2); font-weight: 800; }

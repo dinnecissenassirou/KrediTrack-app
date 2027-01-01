@@ -5,16 +5,13 @@ import { icon } from '../core/icons.js';
 import { go, refresh } from '../core/router.js';
 import { t, tn, locale } from '../core/i18n.js';
 import { getData, loadExamples, removeExamples } from '../core/store.js';
-import { totals, overview, recentEvents, balance, nextDue } from '../core/domain.js';
-import { money, fmtNum, bigNum, fmtDate, dayDiff, lateText, relDays, capitalize } from '../core/utils.js';
+import { totals, overview, recentEvents } from '../core/domain.js';
+import { money, bigNum, fmtDate, capitalize } from '../core/utils.js';
 import { CURRENCY } from '../config.js';
-import { reminderText } from '../core/contact.js';
-import { call } from '../core/native.js';
-import { clientNumber } from '../core/contact.js';
-import { toast, copyText, clientCard, sectionTitle, storageWarning } from '../ui/components.js';
-import { sendSheet } from '../ui/send.js';
+import { toast, sectionTitle, storageWarning } from '../ui/components.js';
 import { enabled as syncEnabled, syncState, telConflict } from '../core/sync.js';
 import { isReadOnly } from '../core/plan.js';
+import { row as relanceRow } from './relance.js';
 
 const SEEN = 'kredtrack-annonces-vues';
 function seenIds() { try { return JSON.parse(localStorage.getItem(SEEN) || '[]'); } catch (e) { return []; } }
@@ -81,12 +78,6 @@ function serverNotices() {
   return out;
 }
 
-function needsBackup(data) {
-  if (!data.clients.some((c) => !c.example && c.debts.length)) return false;
-  const last = data.profile.lastBackup;
-  return !last || dayDiff(last) < -7;
-}
-
 function homeBar(data) {
   const who = data.profile.gerant || data.profile.boutique || '?';
   return h('div', { class: 'homebar' },
@@ -126,29 +117,12 @@ function render() {
     ];
   }
 
-  /* carte « À relancer » */
-  let hero;
-  if (ov.lateClients.length) {
-    const lc = ov.lateClients[0];
-    const ld = dayDiff(nextDue(lc));
-    hero = h('section', { class: 'hero' },
-      h('span', { class: 'kick' }, t('À relancer')),
-      h('h2', {}, lc.nom),
-      h('div', {}, h('span', { class: 'big' }, fmtNum(balance(lc)), h('small', {}, CURRENCY))),
-      h('span', { class: 'late-pill' }, lateText(ld) + ' · ' + t('échéance du {date}', { date: fmtDate(nextDue(lc)) })),
-      lc.tel ? h('div', { class: 'phone-line' }, icon('phone'), h('span', { class: 'tel' }, lc.tel),
-        h('button', { type: 'button', class: 'copybtn', onclick: () => copyText(lc.tel, t('Numéro copié')) }, icon('copy'), t('Copier'))) : null,
-      h('div', { class: 'actions' },
-        h('button', { type: 'button', class: 'pillw', onclick: () => sendSheet(lc, t('Rappel pour {nom}', { nom: lc.nom }), reminderText(lc)) }, t('Rappeler')),
-        lc.tel ? h('button', { type: 'button', class: 'pillg', onclick: () => call(clientNumber(lc)) }, t('Appeler')) : null,
-        h('button', { type: 'button', class: 'pillg', onclick: () => go('client/' + lc.id) }, t('Voir la fiche'))));
-  } else {
-    hero = h('section', { class: 'hero' },
-      h('span', { class: 'kick' }, t('À relancer')),
-      h('h2', {}, t('Tout est à jour')),
-      h('p', {}, ov.debtors.length ? t('Aucun client n’a dépassé son échéance.') : t('Aucune dette en cours dans ton cahier.')),
-      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'pillw', onclick: () => go('ajouter') }, t('+ Ajouter une dette'))));
-  }
+  /* quand personne n'est en retard : un petit message rassurant (sinon, ce sont les cartes « À relancer » plus bas) */
+  const calm = ov.lateClients.length ? null : h('section', { class: 'hero' },
+    h('span', { class: 'kick' }, t('À relancer')),
+    h('h2', {}, t('Tout est à jour')),
+    h('p', {}, ov.debtors.length ? t('Aucun client n’a dépassé son échéance.') : t('Aucune dette en cours dans ton cahier.')),
+    h('div', { class: 'actions' }, h('button', { type: 'button', class: 'pillw', onclick: () => go('ajouter') }, t('+ Ajouter une dette'))));
 
   const nClients = (n) => tn(n, '{n} client|{n} clients');
   const cards = [
@@ -183,20 +157,17 @@ function render() {
     hasExamples ? h('div', { class: 'notice' },
       h('span', {}, t('Les clients marqués « Exemple » servent à tester. Efface-les pour commencer ton vrai cahier.')),
       h('button', { type: 'button', class: 'btn ghost small', onclick: () => { removeExamples(); toast(t('Exemples effacés')); refresh(); } }, t('Effacer les exemples'))) : null,
-    needsBackup(data) ? h('div', { class: 'notice' },
-      h('span', {}, data.profile.lastBackup ? t('Dernière sauvegarde : {quand}. Pense à en faire une nouvelle.', { quand: relDays(data.profile.lastBackup) }) : t('Tu n’as pas encore fait de sauvegarde de ton cahier.')),
-      h('button', { type: 'button', class: 'btn ghost small', onclick: () => go('profil') }, t('Sauvegarder'))) : null,
     h('button', { type: 'button', class: 'searchbtn glass', onclick: () => {
       go('clients');
       setTimeout(() => { const i = document.getElementById('recherche'); if (i) i.focus(); }, 150);
     } }, icon('search'), h('span', {}, t('Nom ou numéro de téléphone'))),
     sectionTitle(t('Aperçu du jour'), t('Voir plus'), 'stats'),
     carousel(cards),
-    hero,
-    ov.lateClients.length > 1 ? sectionTitle(t('Autres retards'), t('Tous les retards'), 'relancer') : null,
-    ov.lateClients.length > 1 ? h('ul', { class: 'clist' }, ov.lateClients.slice(1, 4).map(clientCard)) : null,
+    calm,
+    ov.lateClients.length ? (ov.lateClients.length > 3 ? sectionTitle(t('À relancer'), t('Tous les retards'), 'relancer') : sectionTitle(t('À relancer'))) : null,
+    ov.lateClients.length ? h('ul', { class: 'clist' }, ov.lateClients.slice(0, 3).map(relanceRow)) : null,
     ov.soon.length ? sectionTitle(t('Échéances proches')) : null,
-    ov.soon.length ? h('ul', { class: 'clist' }, ov.soon.slice(0, 4).map(clientCard)) : null,
+    ov.soon.length ? h('ul', { class: 'clist' }, ov.soon.slice(0, 4).map(relanceRow)) : null,
     sectionTitle(t('Dernières opérations'), t('Clients'), 'clients'),
     events.length
       ? h('ul', { class: 'oplist' }, events.map((ev) => {

@@ -1,2 +1,2 @@
 # KrediTrack (version web)
-Application web installable de KrediTrack, éditée par NAOM.
+Ton cahier de dette dans ta poche.

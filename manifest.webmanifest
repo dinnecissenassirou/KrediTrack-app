@@ -1,7 +1,7 @@
 {
   "name": "KrediTrack – cahier de dettes",
   "short_name": "KrediTrack",
-  "description": "Le cahier de dettes de ta boutique, sur ton téléphone, sans internet.",
+  "description": "Ton cahier de dette dans ta poche. Il marche sans internet.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",

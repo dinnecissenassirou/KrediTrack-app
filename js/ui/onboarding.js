@@ -147,8 +147,14 @@ function arrowSvg() { return svg(ARROW); }
 function brand() {
   return h('div', { class: 'onb-brand' },
     h('img', { src: 'icons/icon-192.png', alt: '', width: '44', height: '44' }),
-    h('span', {}, 'Kredi', h('b', {}, 'Track')));
+    h('span', {}, 'Kredi', h('b', {}, 'Track')),
+    h('p', { class: 'onb-tag' }, t('Ton cahier de dette dans ta poche')));
 }
+
+/* Demande de récupération en cours : on s'en souvient, pour revenir directement à l'écran d'attente si l'app est fermée. */
+const REC_KEY = 'kt-recup-attente';
+function recWaiting() { try { return localStorage.getItem(REC_KEY) === '1'; } catch (e) { return false; } }
+function setRecWaiting(on) { try { if (on) localStorage.setItem(REC_KEY, '1'); else localStorage.removeItem(REC_KEY); } catch (e) { /* tant pis */ } }
 
 function supportInfo() {
   const c = (syncEnabled() && syncState().config && syncState().config.support) || {};
@@ -161,7 +167,7 @@ export function maybeOnboard() {
   if (data.profile.inscrit) return Promise.resolve();
   return new Promise((resolve) => {
     const showSlides = !slidesSeen() && !data.clients.length;
-    let step = data.profile.langue ? (showSlides ? 'slides' : 'form') : 'lang';
+    let step = recWaiting() && syncEnabled() ? 'wait' : (data.profile.langue ? (showSlides ? 'slides' : 'form') : 'lang');
     let i = 0;
     let entered = null; // ce que la personne a écrit dans le formulaire (gardé si on change d'écran)
     const box = h('div', { class: 'onb-box' });
@@ -343,7 +349,7 @@ export function maybeOnboard() {
         if (digitsOf(tel.value).length < 6) { err.textContent = t('Écris ton numéro de téléphone.'); return; }
         if (!ville.value.trim()) { err.textContent = t('Écris le lieu où tu habites.'); return; }
         btn.disabled = true;
-        try { await requestRecovery({ nom: nom.value.trim(), tel: tel.value.trim(), pays: pays.value, ville: ville.value.trim() }); step = 'wait'; draw(); }
+        try { await requestRecovery({ nom: nom.value.trim(), tel: tel.value.trim(), pays: pays.value, ville: ville.value.trim() }); setRecWaiting(true); step = 'wait'; draw(); }
         catch (x) { err.textContent = x.offline ? t('Pas de connexion internet. Réessaie quand tu auras du réseau.') : t('Envoi impossible pour le moment.'); btn.disabled = false; }
       }, false);
       box.replaceChildren(
@@ -365,8 +371,9 @@ export function maybeOnboard() {
         err.textContent = '';
         try {
           const r = await checkRecovery();
-          if (r === 'ok') { clearInterval(poll); setLang(getData().profile.langue || getLang()); window.dispatchEvent(new Event('kredi-lang')); finish(); }
-          else if (r === 'non') { clearInterval(poll); step = 'recover'; drawRecover(t('Ta demande a été refusée. Vérifie tes informations ou inscris-toi comme nouveau commerçant.')); }
+          if (r === 'ok') { clearInterval(poll); setRecWaiting(false); setLang(getData().profile.langue || getLang()); window.dispatchEvent(new Event('kredi-lang')); finish(); }
+          else if (r === 'non') { clearInterval(poll); setRecWaiting(false); step = 'recover'; drawRecover(t('Ta demande a été refusée. Vérifie tes informations ou inscris-toi comme nouveau commerçant.')); }
+          else if (r === null) { clearInterval(poll); setRecWaiting(false); step = 'recover'; drawRecover(t('Nous ne retrouvons pas ta demande. Envoie-la à nouveau.')); }
           else err.textContent = t('Pas encore confirmé. Nous allons t’appeler.');
         } catch (x) { err.textContent = x.offline ? t('Pas de connexion internet.') : t('Vérification impossible pour le moment.'); }
       }
@@ -375,7 +382,7 @@ export function maybeOnboard() {
         copy(t('Demande envoyée'), t('Nous allons t’appeler pour confirmer que c’est bien toi. Garde ton téléphone près de toi. Une fois confirmé, appuie sur « Vérifier » : ton cahier se remet sur ce téléphone.')),
         err,
         h('div', { class: 'onb-actions' }, mainBtn(t('Vérifier'), verify, false),
-          h('button', { type: 'button', class: 'onb-link', onclick: () => { clearInterval(poll); step = 'form'; draw(); } }, t('Retour'))));
+          h('button', { type: 'button', class: 'onb-link', onclick: () => { clearInterval(poll); setRecWaiting(false); step = 'form'; draw(); } }, t('Retour'))));
       clearInterval(poll);
       poll = setInterval(async () => { try { const r = await checkRecovery(); if (r === 'ok') verify(); } catch (x) { /* hors ligne */ } }, 20000);
     }

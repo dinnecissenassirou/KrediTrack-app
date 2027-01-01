@@ -513,4 +513,6 @@ export default {
   "Télécharger KrediTrack": "Download KrediTrack",
   "Installe l’application sur ton téléphone. Gratuit, et elle marche sans internet.": "Install the app on your phone. It is free and works without internet.",
   "Plus tard": "Later",
+  "Ton cahier de dette dans ta poche": "Your debt notebook in your pocket",
+  "Nous ne retrouvons pas ta demande. Envoie-la à nouveau.": "We cannot find your request. Please send it again.",
 };
