@@ -3,12 +3,12 @@
 // (L'icône doit exister dans js/core/icons.js.)
 
 export const APP_NAME = 'KrediTrack';
-export const APP_VERSION = '1.4.1';
+export const APP_VERSION = '1.4.2';
 
 // ----- À REMPLIR : les informations affichées dans la page « Aide » -----
 // Laisse vide ('') ce que tu ne veux pas afficher.
 // Pages légales publiques (GitHub Pages).
-export const LEGAL_URL = 'https://dinnecissenassirou.github.io/KrediTrack-legal-/';
+export const LEGAL_URL = 'https://naom-kreditrack.github.io/KrediTrack-legal-/';
 
 export const SUPPORT = {
   entreprise: 'NAOM',   // nom de ton entreprise (ou ton nom)
