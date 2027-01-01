@@ -19,6 +19,7 @@ import { defaultReminderTemplate } from '../core/contact.js';
 import { APP_VERSION, CURRENCIES, COUNTRIES, CURRENCY, currencyName } from '../config.js';
 import { isNative, notificationsAvailable, requestNotifications, biometricAvailable, biometricCheck, saveBackupFile } from '../core/native.js';
 import { reschedule } from '../core/notify.js';
+import { pushSupported, pushActive, enablePush, disablePush } from '../core/push.js';
 import { toast, copyText, twoStep, field, subbar, storageWarning } from '../ui/components.js';
 import { accountBlock } from '../ui/account.js';
 import { enabled as syncEnabled } from '../core/sync.js';
@@ -85,6 +86,17 @@ function alertBlock(data) {
   const heure = h('select', { id: 'p-heure', 'aria-label': t('Heure') }, Array.from({ length: 24 }, (_, i) => h('option', { value: String(i) }, String(i).padStart(2, '0') + ' h')));
   heure.value = String(p.notifHeure);
   const err = h('p', { class: 'err', role: 'alert' });
+  const pushPart = pushSupported() ? (() => {
+    const cb = h('input', { type: 'checkbox', id: 'p-push', onchange: async (e) => {
+      if (e.target.checked) {
+        const r = await enablePush();
+        if (r !== 'ok') { e.target.checked = false; toast(r === 'denied' ? t('Notifications refusées. Autorise-les dans les réglages du téléphone.') : t('Impossible d’activer les notifications pour le moment.')); return; }
+        toast(t('Notifications activées'));
+      } else { await disablePush(); toast(t('Notifications désactivées')); }
+    } });
+    pushActive().then((on) => { cb.checked = on; });
+    return h('label', { class: 'switchrow' }, cb, h('span', {}, t('Recevoir les annonces de KrediTrack en notification')));
+  })() : null;
   const notifPart = notificationsAvailable()
     ? [h('label', { class: 'switchrow' },
       h('input', { type: 'checkbox', id: 'p-notif', checked: p.notifOn, onchange: async (e) => {
@@ -109,7 +121,7 @@ function alertBlock(data) {
     }
   },
   field('p-alerte', t('Prévenir combien de jours avant l’échéance ?'), alerte, t('Sert à remplir « À venir » sur l’accueil.')),
-  notifPart, err,
+  pushPart, notifPart, err,
   h('div', { class: 'formactions' }, h('button', { type: 'submit', class: 'btn' }, t('Enregistrer'))));
 }
 

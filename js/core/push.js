@@ -41,3 +41,26 @@ export async function enablePush() {
     return 'ok';
   } catch (e) { return 'error'; }
 }
+
+/** Vrai si ce téléphone est déjà inscrit aux notifications. */
+export async function pushActive() {
+  try {
+    if (!pushSupported() || Notification.permission !== 'granted') return false;
+    const reg = await navigator.serviceWorker.ready;
+    return !!(await reg.pushManager.getSubscription());
+  } catch (e) { return false; }
+}
+
+/** Arrête les notifications sur ce téléphone. */
+export async function disablePush() {
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (sub) {
+      const ep = sub.endpoint;
+      await sub.unsubscribe();
+      try { await callBackend('remove_push', { p_endpoint: ep }); } catch (e) { /* le serveur nettoiera tout seul */ }
+    }
+    return true;
+  } catch (e) { return false; }
+}

@@ -519,4 +519,5 @@ export default {
   "Notifications activées. Tu seras prévenu dès que c’est confirmé.": "Notifications are on. You will be told as soon as it is confirmed.",
   "Les notifications sont bloquées. Autorise-les dans les réglages de ton navigateur.": "Notifications are blocked. Allow them in your browser settings.",
   "Impossible d’activer les notifications pour le moment.": "Could not turn on notifications right now.",
+  "Recevoir les annonces de KrediTrack en notification": "Receive KrediTrack announcements as notifications",
 };
